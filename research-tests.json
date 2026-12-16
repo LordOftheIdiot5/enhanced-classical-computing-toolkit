@@ -124,5 +124,101 @@
       "cpu",
       "directml"
     ]
+  },
+  {
+    "id": "ECT-014",
+    "title": "Incremental Ising solver",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "solver"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-015",
+    "title": "Adaptive kernel calibration",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "adaptive"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-016",
+    "title": "Changed-state fraction sweep",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "fraction"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-017",
+    "title": "Sparse incremental solver",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "sparse"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-018",
+    "title": "Colored incremental optimization",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "color"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-019",
+    "title": "Equal-time solver comparison",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "equal"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-020",
+    "title": "Incremental grouped aggregation",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "database"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-021",
+    "title": "Million-node sparse field scaling",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "scale"
+    ],
+    "devices": [
+      "cpu"
+    ]
   }
 ]
