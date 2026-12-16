@@ -467,5 +467,70 @@
       "cpu"
     ],
     "version": 1
+  },
+  {
+    "id": "ECT-041",
+    "title": "Optimized SQLite comparison",
+    "module": "benchmarks.competitor_suite",
+    "args": [
+      "--case",
+      "indexed"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-042",
+    "title": "Independent summary maintenance",
+    "module": "benchmarks.competitor_suite",
+    "args": [
+      "--case",
+      "summary"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-046",
+    "title": "Paired database read write costs",
+    "module": "benchmarks.competitor_suite",
+    "args": [
+      "--case",
+      "mixed"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-047",
+    "title": "Numba compiled solver comparison",
+    "module": "benchmarks.competitor_suite",
+    "args": [
+      "--case",
+      "numba"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-052",
+    "title": "Compiled multi-seed reproducibility",
+    "module": "benchmarks.competitor_suite",
+    "args": [
+      "--case",
+      "repeat"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
   }
 ]
