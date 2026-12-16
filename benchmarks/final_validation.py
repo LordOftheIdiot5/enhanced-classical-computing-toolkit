@@ -1,5 +1,6 @@
 """Bounded paired SQLite workload benchmarks and sparse convergence checks."""
 import argparse,json,time,sqlite3,tempfile,statistics,threading
+from contextlib import closing
 from pathlib import Path
 import numpy as np
 from scipy import sparse
@@ -30,7 +31,7 @@ def database(case):
                     errors=[]; samples=[]
                     def reader():
                         try:
-                            with sqlite3.connect(path) as rc:
+                            with closing(sqlite3.connect(path)) as rc:
                                 for _ in range(3):
                                     t=time.perf_counter();list(rc.execute(query));samples.append(time.perf_counter()-t)
                         except Exception as e:errors.append(str(e))
