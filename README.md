@@ -1,60 +1,55 @@
 # Enhanced Classical Computing Toolkit (ECT)
 
-Make ordinary CPUs stronger on **hard Ising / QUBO / Max-Cut** problems using Parallel Tempering p-bits.
+Parallel Tempering p-bit style solvers for **Ising / QUBO / Max-Cut** on ordinary CPUs (Torch CUDA path included).
 
-## Main enhancement story (measured)
+## When it helps (measured)
 
-| Problem | Baseline | ECT | Gain |
-|---------|----------|-----|------|
-| Spin-glass n=120 | greedy -656 | **-701** | large |
-| Modular Max-Cut n=80 | 340 | **355** | +15 |
-| NetworkX modular n=60 | greedy 227 | **234** | +7 |
-| Feature selection (synthetic) | top-|corr| 4/6 hits | **QUBO 5/6 hits** | better |
+- **Spin-glass / frustrated Ising**: consistent gains vs greedy local search (Δ energy tens of units by n=120–150).
+- **G-set-style signed Max-Cut**: small gains vs strong greedy.
+- **Modular dense Max-Cut**: greedy can still win — do not overclaim.
+- **2-way scheduling vs LPT**: not the value proposition.
 
-## Components
+## Install
 
-1. **Local Hard Optimizer / CLI** (`ect.py`) – `ising`, `maxcut`, `partition`
-2. **NetworkX Enhancer** (`networkx_enhancer.py`) – Max-Cut & bipartition on NX graphs
-3. **Feature Selection** (`feature_selection.py`) – QUBO relevance–redundancy selector
+```bash
+git clone https://github.com/LordOftheIdiot5/enhanced-classical-computing-toolkit.git
+cd enhanced-classical-computing-toolkit
+pip install numpy
+# optional
+pip install torch networkx
+```
 
 ## CLI
 
 ```bash
-python ect.py demo
-python ect.py ising --n 100
-python ect.py maxcut --n 80
-python ect.py partition --n 24
+python ect_cli.py demo
+python ect_cli.py ising --n 100 --sweeps 1500 --replicas 10 --out spins.csv
+python ect_cli.py maxcut --graph gset --n 80
+python ect_cli.py maxcut --edges mygraph.txt --out assign.csv
+python ect_cli.py partition --numbers numbers.csv
+python ect_cli.py bench --n 120
 ```
 
-## NetworkX
+## Python
 
 ```python
-import networkx as nx
-from networkx_enhancer import NetworkXEnhancer
-
-G = nx.karate_club_graph()
-enh = NetworkXEnhancer()
-res = enh.max_cut(G)
-print(res["cut"], res["set_a"], res["set_b"])
-```
-
-## Feature selection
-
-```python
-from feature_selection import FeatureSelector
+from ect import ECT, gset_style_graph, modular_graph
 import numpy as np
 
-X, y = ...  # your tabular data
-fs = FeatureSelector()
-res = fs.select(X, y, alpha=0.5, max_features=10)
-print(res["selected_indices"])
+ect = ECT(seed=42)
+J = np.random.randn(100, 100); J = (J+J.T)/2; np.fill_diagonal(J, 0)
+print(ect.ising(J)["energy"])
+print(ect.maxcut(gset_style_graph(80))["cut"])
 ```
 
-## Design
+## Layout
 
-- Parallel Tempering + checkerboard p-bits
-- Honest baselines (where we win / where we do not)
-- 2-way scheduling vs LPT is *not* the main win; Ising/QUBO/Max-Cut is
+- `ect/solver.py` – Adaptive Parallel Tempering + Torch anneal
+- `ect/graphs.py` – G-set-style / modular graphs + edge-list loader
+- `ect_cli.py` – polished CLI
+- `networkx_enhancer.py` – NetworkX Max-Cut helper
+- `feature_selection.py` – QUBO feature selection (experimental)
+- `benchmarks/HIGH_VALUE_RESULTS.md` – honest numbers
 
 ## License
 
