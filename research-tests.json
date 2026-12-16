@@ -573,7 +573,7 @@
     "version": 1
   },
   {
-    "id": "ECT-53",
+    "id": "ECT-053",
     "title": "DuckDB committed aggregation",
     "module": "benchmarks.external_suite",
     "args": [
@@ -587,7 +587,7 @@
     "environment": "ect-competitor"
   },
   {
-    "id": "ECT-54",
+    "id": "ECT-054",
     "title": "PostgreSQL committed aggregation",
     "module": "benchmarks.external_suite",
     "args": [
@@ -601,7 +601,7 @@
     "environment": "ect-competitor"
   },
   {
-    "id": "ECT-55",
+    "id": "ECT-055",
     "title": "TimescaleDB hypertable aggregation",
     "module": "benchmarks.external_suite",
     "args": [
@@ -615,7 +615,7 @@
     "environment": "ect-competitor"
   },
   {
-    "id": "ECT-56",
+    "id": "ECT-056",
     "title": "D-Wave Neal sparse optimization",
     "module": "benchmarks.external_suite",
     "args": [
