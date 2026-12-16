@@ -571,5 +571,61 @@
       "cpu"
     ],
     "version": 1
+  },
+  {
+    "id": "ECT-53",
+    "title": "DuckDB committed aggregation",
+    "module": "benchmarks.external_suite",
+    "args": [
+      "--case",
+      "duckdb"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1,
+    "environment": "ect-competitor"
+  },
+  {
+    "id": "ECT-54",
+    "title": "PostgreSQL committed aggregation",
+    "module": "benchmarks.external_suite",
+    "args": [
+      "--case",
+      "postgres"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1,
+    "environment": "ect-competitor"
+  },
+  {
+    "id": "ECT-55",
+    "title": "TimescaleDB hypertable aggregation",
+    "module": "benchmarks.external_suite",
+    "args": [
+      "--case",
+      "timescale"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1,
+    "environment": "ect-competitor"
+  },
+  {
+    "id": "ECT-56",
+    "title": "D-Wave Neal sparse optimization",
+    "module": "benchmarks.external_suite",
+    "args": [
+      "--case",
+      "neal"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1,
+    "environment": "ect-competitor"
   }
 ]
