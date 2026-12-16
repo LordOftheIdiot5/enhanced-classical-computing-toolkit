@@ -40,7 +40,11 @@ def database(case, n):
                     cur.executemany("INSERT INTO data VALUES (%s,%s,%s,TIMESTAMPTZ '2020-01-01' + %s * INTERVAL '1 second')",[(i,g,v,i) for i,g,v in data])
                 else:
                     cur.execute("CREATE TABLE data(id BIGINT PRIMARY KEY,g INTEGER,v INTEGER)")
-                    cur.executemany("INSERT INTO data VALUES ("+",".join([marker]*3)+")",data)
+                    if case=="duckdb":
+                        ids=np.arange(n,dtype=np.int64)
+                        cur.execute("INSERT INTO data SELECT unnest(?),unnest(?),unnest(?)",[ids.tolist(),groups.tolist(),expected.tolist()])
+                    else:
+                        cur.executemany("INSERT INTO data VALUES ("+",".join([marker]*3)+")",data)
                 c.commit()
                 if case=="timescale":
                     cur.execute("CREATE MATERIALIZED VIEW hourly WITH (timescaledb.continuous) AS SELECT time_bucket(INTERVAL '1 hour',ts) AS bucket,g,SUM(v) AS total FROM data GROUP BY 1,2 WITH NO DATA")
