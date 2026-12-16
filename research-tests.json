@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ECT-001",
+    "title": "Paired sparse solver",
+    "module": "benchmarks.paired_sparse_tracking",
+    "args": [
+      "--reference",
+      "reference.py",
+      "--nodes",
+      "1000",
+      "--sweeps",
+      "200",
+      "--seeds",
+      "5"
+    ],
+    "base": "cb039ec79de846479088e6eafc45ac6b6141e0d1",
+    "devices": [
+      "cpu",
+      "cuda"
+    ]
+  },
+  {
+    "id": "ECT-006",
+    "title": "Dedicated AMD dense matrix benchmark",
+    "module": "benchmarks.directml_dense",
+    "args": [
+      "--nodes",
+      "512",
+      "--repeats",
+      "5"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  }
+]
