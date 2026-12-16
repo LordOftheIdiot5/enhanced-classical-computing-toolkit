@@ -1,0 +1,631 @@
+[
+  {
+    "id": "ECT-001",
+    "title": "Paired sparse solver",
+    "module": "benchmarks.paired_sparse_tracking",
+    "args": [
+      "--reference",
+      "reference.py",
+      "--nodes",
+      "1000",
+      "--sweeps",
+      "200",
+      "--seeds",
+      "5"
+    ],
+    "base": "cb039ec79de846479088e6eafc45ac6b6141e0d1",
+    "devices": [
+      "cpu",
+      "cuda"
+    ]
+  },
+  {
+    "id": "ECT-006",
+    "title": "Dedicated AMD dense matrix benchmark",
+    "module": "benchmarks.directml_dense",
+    "args": [
+      "--nodes",
+      "512",
+      "--repeats",
+      "5"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-007",
+    "title": "Matrix scaling",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "scaling"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-008",
+    "title": "Resident iterative computation",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "resident"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-009",
+    "title": "Indexed sparse local fields",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "sparse"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-010",
+    "title": "Hybrid CPU GPU local fields",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "hybrid"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-011",
+    "title": "Numeric database filter and sum",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "database"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-012",
+    "title": "Incremental local fields",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "incremental"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-013",
+    "title": "Graph-colored optimization",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "color"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-014",
+    "title": "Incremental Ising solver",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "solver"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-015",
+    "title": "Adaptive kernel calibration",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "adaptive"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-016",
+    "title": "Changed-state fraction sweep",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "fraction"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-017",
+    "title": "Sparse incremental solver",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "sparse"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-018",
+    "title": "Colored incremental optimization",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "color"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-019",
+    "title": "Equal-time solver comparison",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "equal"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-020",
+    "title": "Incremental grouped aggregation",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "database"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-021",
+    "title": "Million-node sparse field scaling",
+    "module": "benchmarks.incremental_suite",
+    "args": [
+      "--case",
+      "scale"
+    ],
+    "devices": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "ECT-022",
+    "title": "Persistent incremental aggregation",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "persistent"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-023",
+    "title": "SQLite materialized versus full query",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "sqlite"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-024",
+    "title": "Database mixed mutations",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "mixed"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-025",
+    "title": "Database rollback and reopen",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "recovery"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-026",
+    "title": "100k sparse optimization",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "large"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-027",
+    "title": "Million-node sparse optimization",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "million"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-028",
+    "title": "Optimized local-field baseline",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "baseline"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-029",
+    "title": "Adaptive method calibration",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "adaptive"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-030",
+    "title": "Multi-seed sparse reproducibility",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "repeat"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-031",
+    "title": "Database write overhead",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "write"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-032",
+    "title": "Read write crossover",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "crossover"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-033",
+    "title": "Million record SQLite",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "million"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-034",
+    "title": "Indexed SQL comparison",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "indexed"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-035",
+    "title": "Concurrent database readers",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "concurrent"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-036",
+    "title": "Synthetic financial grouping",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "finance"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-037",
+    "title": "Synthetic energy grouping",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "energy"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-038",
+    "title": "Adaptive selection overhead",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "adaptive"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-039",
+    "title": "Bounded convergence benchmark",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "convergence"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-040",
+    "title": "Multi-seed final validation",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "repeat"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-041",
+    "title": "Optimized SQLite comparison",
+    "module": "benchmarks.competitor_suite",
+    "args": [
+      "--case",
+      "indexed"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-042",
+    "title": "Independent summary maintenance",
+    "module": "benchmarks.competitor_suite",
+    "args": [
+      "--case",
+      "summary"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-046",
+    "title": "Paired database read write costs",
+    "module": "benchmarks.competitor_suite",
+    "args": [
+      "--case",
+      "mixed"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-047",
+    "title": "Numba compiled solver comparison",
+    "module": "benchmarks.competitor_suite",
+    "args": [
+      "--case",
+      "numba"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-052",
+    "title": "Compiled multi-seed reproducibility",
+    "module": "benchmarks.competitor_suite",
+    "args": [
+      "--case",
+      "repeat"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-048",
+    "title": "Native C++ solver comparison",
+    "module": "benchmarks.native_suite",
+    "args": [
+      "--case",
+      "cpp"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-050",
+    "title": "Equal-time compiled optimization",
+    "module": "benchmarks.native_suite",
+    "args": [
+      "--case",
+      "equal"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-051",
+    "title": "Solver array memory accounting",
+    "module": "benchmarks.native_suite",
+    "args": [
+      "--case",
+      "memory"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-053",
+    "title": "DuckDB committed aggregation",
+    "module": "benchmarks.external_suite",
+    "args": [
+      "--case",
+      "duckdb"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1,
+    "environment": "ect-competitor"
+  },
+  {
+    "id": "ECT-054",
+    "title": "PostgreSQL committed aggregation",
+    "module": "benchmarks.external_suite",
+    "args": [
+      "--case",
+      "postgres"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1,
+    "environment": "ect-competitor"
+  },
+  {
+    "id": "ECT-055",
+    "title": "TimescaleDB hypertable aggregation",
+    "module": "benchmarks.external_suite",
+    "args": [
+      "--case",
+      "timescale"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1,
+    "environment": "ect-competitor"
+  },
+  {
+    "id": "ECT-056",
+    "title": "D-Wave Neal sparse optimization",
+    "module": "benchmarks.external_suite",
+    "args": [
+      "--case",
+      "neal"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1,
+    "environment": "ect-competitor"
+  }
+]

@@ -57,9 +57,11 @@ class GPUSparseAnnealer:
             s = torch.where(torch.rand_like(p) < p, 1.0, -1.0)
 
             E = self._energy(s, adj_sparse)
-            if E < best_E:
-                best_E = E
-                best_s = s.clone()
+            # Keep the comparison and selection on-device; a Python bool
+            # conversion of a CUDA scalar synchronizes the host every sweep.
+            improved = E < best_E
+            best_s = torch.where(improved, s, best_s)
+            best_E = torch.where(improved, E, best_E)
 
         if self.device.type == "cuda":
             torch.cuda.synchronize(self.device)
