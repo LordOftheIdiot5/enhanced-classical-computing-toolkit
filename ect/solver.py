@@ -1,4 +1,4 @@
-"""Adaptive Parallel Tempering solver + ECT facade."""
+"""Adaptive Parallel Tempering solver + GPU batched PT + Torch anneal."""
 
 from typing import Dict, Optional, Any
 import time
@@ -17,7 +17,7 @@ def stable_prob(local, T):
 
 
 class AdaptivePT:
-    """Parallel Tempering with adaptive temperature ladder."""
+    """Parallel Tempering with adaptive temperature ladder (CPU NumPy)."""
 
     def __init__(self, seed: int = 42):
         self.seed = seed
@@ -99,6 +99,7 @@ class AdaptivePT:
             "swap_rates_final": rates.tolist(),
             "mean_swap": float(rates.mean()) if len(rates) else 0.0,
             "n": n,
+            "backend": "numpy_cpu",
         }
 
     def maxcut(self, W, **kw) -> Dict[str, Any]:
@@ -117,6 +118,7 @@ class AdaptivePT:
 
     def torch_anneal(self, J, n_sweeps: int = 800, T_start: float = 2.5,
                      T_end: float = 0.2, device: Optional[str] = None) -> Dict[str, Any]:
+        """Single-trajectory checkerboard anneal (GPU-ready)."""
         if not HAS_TORCH:
             raise RuntimeError("PyTorch not installed")
         if device is None:
@@ -144,11 +146,74 @@ class AdaptivePT:
             if E < best_E:
                 best_E = E
                 best_s = s.clone()
+        if dev.type == "cuda":
+            torch.cuda.synchronize()
         return {
             "spins": best_s.cpu().numpy(),
             "energy": best_E,
             "time": time.time() - t0,
             "device": str(dev),
+            "backend": "torch_anneal",
+        }
+
+    def torch_batch_pt(self, J, n_replicas: int = 10, n_sweeps: int = 800,
+                       T_min: float = 0.15, T_max: float = 2.5,
+                       device: Optional[str] = None, seed: Optional[int] = None) -> Dict[str, Any]:
+        """
+        Batched multi-replica Parallel Tempering (GPU-friendly).
+        All replicas stored as (R, n) tensor; checkerboard updates vectorized.
+        """
+        if not HAS_TORCH:
+            raise RuntimeError("PyTorch not installed")
+        if device is None:
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+        if seed is None:
+            seed = self.seed
+        torch.manual_seed(seed)
+        dev = torch.device(device)
+        n = J.shape[0]
+        J_t = torch.tensor(J, dtype=torch.float32, device=dev)
+        s = torch.randint(0, 2, (n_replicas, n), device=dev, dtype=torch.float32) * 2 - 1
+        Ts = torch.tensor(np.geomspace(T_min, T_max, n_replicas), dtype=torch.float32, device=dev)
+        black = torch.arange(n, device=dev) % 2 == 0
+        white = ~black
+        best_E = float("inf")
+        best_s = s[0].clone()
+        t0 = time.time()
+
+        for sw in range(n_sweeps):
+            fields = s @ J_t.T
+            for mask in (black, white):
+                loc = fields[:, mask]
+                p = torch.sigmoid(2.0 * loc / Ts[:, None])
+                s[:, mask] = torch.where(torch.rand_like(p) < p, 1.0, -1.0)
+                fields = s @ J_t.T
+            energies = -0.5 * torch.sum(s * fields, dim=1)
+            mval = float(energies.min().item())
+            if mval < best_E:
+                best_E = mval
+                best_s = s[int(energies.argmin().item())].clone()
+
+            if sw % 4 == 0:
+                for k in range(n_replicas - 1):
+                    dBeta = float(1.0 / Ts[k] - 1.0 / Ts[k + 1])
+                    dE = float(energies[k + 1] - energies[k])
+                    lr = max(min(dBeta * dE, 40.0), -40.0)
+                    if dE < 0 or torch.rand(1, device=dev).item() < np.exp(lr):
+                        tmp = s[k].clone()
+                        s[k] = s[k + 1].clone()
+                        s[k + 1] = tmp
+
+        if dev.type == "cuda":
+            torch.cuda.synchronize()
+        return {
+            "spins": best_s.cpu().numpy(),
+            "energy": float(best_E),
+            "time": time.time() - t0,
+            "device": str(dev),
+            "n": n,
+            "n_replicas": n_replicas,
+            "backend": "torch_batch_pt",
         }
 
 
@@ -161,6 +226,9 @@ class ECT:
 
     def ising(self, J, h=None, **kw):
         return self.pt.solve(J, h=h, **kw)
+
+    def ising_gpu(self, J, **kw):
+        return self.pt.torch_batch_pt(J, **kw)
 
     def maxcut(self, W, **kw):
         return self.pt.maxcut(W, **kw)
