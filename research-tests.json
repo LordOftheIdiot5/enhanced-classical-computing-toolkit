@@ -33,5 +33,96 @@
       "cpu",
       "directml"
     ]
+  },
+  {
+    "id": "ECT-007",
+    "title": "Matrix scaling",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "scaling"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-008",
+    "title": "Resident iterative computation",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "resident"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-009",
+    "title": "Indexed sparse local fields",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "sparse"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-010",
+    "title": "Hybrid CPU GPU local fields",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "hybrid"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-011",
+    "title": "Numeric database filter and sum",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "database"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-012",
+    "title": "Incremental local fields",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "incremental"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
+  },
+  {
+    "id": "ECT-013",
+    "title": "Graph-colored optimization",
+    "module": "benchmarks.research_suite",
+    "args": [
+      "--case",
+      "color"
+    ],
+    "devices": [
+      "cpu",
+      "directml"
+    ]
   }
 ]
