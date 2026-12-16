@@ -1,25 +1,29 @@
 # Enhanced Classical Computing Toolkit
 
-**Goal**: Make existing classical hardware (CPUs/GPUs) significantly more powerful for hard optimization, sampling, and approximate linear algebra by using ideas inspired by quantum computing and probabilistic computing — without needing real quantum hardware.
+**Research goal**: Make existing classical CPUs and GPUs significantly more powerful for hard optimization, sampling and approximate linear algebra by combining three complementary ideas:
 
-This repository is the research codebase started from conversations about classical analogs of using "both 0 and 1 at the same time".
+1. **p-bits** (probabilistic bits) – continuous exploration of 0/1 states
+2. **Quantum-inspired evolutionary / amplitude-style search**
+3. **Stochastic computing** style approximate arithmetic
 
-## Core Techniques
+This is **not** a replacement for specialized large-scale p-bit GPU annealers or production quantum-inspired solvers. It is a clean, unified, research-friendly Python toolkit that lets you explore these ideas together on ordinary hardware and easily extend them.
 
-1. **p-bit (Probabilistic Bit) Ising Sampler**  
-   Spins that fluctuate between states with controllable probability. Excellent for rugged energy landscapes and combinatorial optimization.
+## Features
 
-2. **Quantum-Inspired Continuous Optimizer**  
-   Population-based search that uses amplitude/rotation-style movement and interference-like exploration.
+- `pbit_ising_sampler` – Ising / spin-glass sampler (CPU + PyTorch GPU path)
+- `max_cut` – Max-Cut helper built on the p-bit sampler
+- `qi_optimize` – Quantum-inspired continuous optimizer
+- `knapsack_heuristic` – 0/1 Knapsack via QI optimization
+- `stochastic_matmul` – Fast approximate matrix multiplication inspired by stochastic computing
+- Automatic CPU / CUDA device selection when PyTorch is available
 
-3. **Stochastic Computing Approximate Matrix Multiplier**  
-   Represents numbers as random bitstreams. Multiplication becomes simple logic (XNOR + population count). Trades accuracy for potential energy/area/latency gains (especially interesting for future specialized hardware).
+## Installation
 
-## Why this matters
-
-- Older or existing CPUs/GPUs can solve certain classes of problems much better when we change the *algorithm* instead of the silicon.
-- These methods are practical research vehicles for understanding where classical "superposition-like" and probabilistic approaches give real advantages.
-- Serves as a bridge between classical high-performance computing and quantum-inspired ideas.
+```bash
+git clone https://github.com/LordOftheIdiot5/enhanced-classical-computing-toolkit.git
+cd enhanced-classical-computing-toolkit
+pip install numpy torch   # torch optional but recommended for GPU path
+```
 
 ## Quick Start
 
@@ -27,36 +31,45 @@ This repository is the research codebase started from conversations about classi
 from enhanced_solver import EnhancedSolverToolkit
 import numpy as np
 
-toolkit = EnhancedSolverToolkit(seed=42)
+tk = EnhancedSolverToolkit(seed=42)   # auto CPU or CUDA
 
-# Example 1: Hard Ising spin glass
-n = 60
+# Ising / Max-Cut style problem
+n = 100
 J = np.random.randn(n, n)
 J = (J + J.T)/2
 np.fill_diagonal(J, 0)
-spins, energy = toolkit.pbit_ising_sampler(J, n_sweeps=2000, T=0.7)
-print("Best energy:", energy)
+spins, energy = tk.pbit_ising_sampler(J, n_sweeps=1500, T=0.7)
+print("Energy:", energy)
 
-# Example 2: Continuous optimization
+# Continuous optimization
 def rastrigin(x):
     return 10*len(x) + np.sum(x**2 - 10*np.cos(2*np.pi*x))
-
-bounds = [(-5.12, 5.12)] * 10
-x_opt, f_opt = toolkit.qi_optimize(rastrigin, bounds, n_pop=80, n_gen=100)
-print("Best value:", f_opt)
+x_opt, f = tk.qi_optimize(rastrigin, [(-5.12,5.12)]*10)
+print("Best:", f)
 ```
 
-## Research Directions
+## Research Positioning (honest assessment)
 
-- Scaling p-bit networks to thousands of variables
-- Better vectorized / GPU stochastic bitstream operations
-- Hybrid classical + quantum-inspired solvers
-- Mapping real-world problems (scheduling, portfolio, materials, ML sampling)
-- Studying the classical limits of superposition-like and interference-based algorithms
+**What already exists and is stronger in narrow domains:**
+- IBM `p-kit`, GPU-pSAv, and several FPGA / million-p-bit papers → much faster specialized p-bit annealing
+- Dedicated QIEO / quantum-inspired evolutionary GPU implementations → higher performance continuous / combinatorial optimizers
+- Production stochastic-computing hardware research
+
+**What this toolkit uniquely offers right now:**
+- A single, simple, research-oriented Python package that **combines** p-bits + quantum-inspired continuous search + stochastic-style approximate linear algebra
+- Easy CPU↔GPU switching
+- Clean starting point for hybrid experiments and for studying how far classical “both-0-and-1” style methods can push ordinary hardware
+
+We are therefore on a useful **research surface**: not the absolute performance frontier in any single technique, but a convenient unified playground and a potential seed for new hybrid algorithms.
+
+## Next research directions
+
+- True parallel (checkerboard / block) GPU p-bit updates
+- Better vectorized / CUDA stochastic bitstream kernels
+- Hybrid p-bit + QI outer loops
+- Mapping real applications (scheduling, portfolio, materials, ML sampling)
+- Systematic comparison against pure classical baselines and against specialized libraries
 
 ## License
 
-MIT (or change as needed for the research group)
-
----
-Started as collaborative research exploration — contributions and extensions welcome.
+MIT
