@@ -532,5 +532,44 @@
       "cpu"
     ],
     "version": 1
+  },
+  {
+    "id": "ECT-048",
+    "title": "Native C++ solver comparison",
+    "module": "benchmarks.native_suite",
+    "args": [
+      "--case",
+      "cpp"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-050",
+    "title": "Equal-time compiled optimization",
+    "module": "benchmarks.native_suite",
+    "args": [
+      "--case",
+      "equal"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-051",
+    "title": "Solver array memory accounting",
+    "module": "benchmarks.native_suite",
+    "args": [
+      "--case",
+      "memory"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
   }
 ]
