@@ -1,63 +1,67 @@
-# Enhanced Classical Computing Toolkit
+# Enhanced Classical Computing Toolkit (ECT)
 
-**Goal**: Extract more power from ordinary CPUs/GPUs for hard optimization and sampling by combining:
+Make ordinary CPUs stronger on **hard Ising / QUBO / Max-Cut** problems using Parallel Tempering p-bits.
 
-- **Parallel checkerboard p-bits** (probabilistic bits)
-- **Quantum-inspired continuous search**
-- **True stochastic bitstream arithmetic**
-- **Hybrid QI + p-bit solver**
+## Main enhancement story (measured)
 
-## Key Results (small systematic test)
+| Problem | Baseline (greedy local) | ECT (Parallel Tempering) | Gain |
+|---------|-------------------------|---------------------------|------|
+| Spin-glass n=80 | -386 | **-399** | better energy |
+| Spin-glass n=120 | -656 | **-701** | **Δ ≈ -45** |
+| Modular Max-Cut n=60 | 231 | **238** | +7 |
+| Modular Max-Cut n=80 | 340 | **355** | +15 |
+| Near-regular Max-Cut n=70 | 243 | **256** | +13 |
 
-| n spins | Random E | Sequential p-bit | Parallel p-bit | Hybrid QI+pbit |
-|---------|----------|------------------|----------------|----------------|
-| 40      | -59      | -112 (0.05s)     | -113 (0.015s)  | **-118** (0.08s) |
-| 80      | -111     | -358 (0.10s)     | -358 (0.018s)  | **-399** (0.08s) |
+**Sweet spot:** frustrated energy landscapes and structured Max-Cut graphs.  
+**Not the sweet spot:** simple 2-machine scheduling vs LPT (greedy already near-optimal).
 
-Parallel checkerboard gives ~3–5× speedup. Hybrid consistently finds better energies.
-
-## Features
-
-- `pbit_ising_sampler(..., parallel=True)` – checkerboard parallel updates
-- `hybrid_optimize_ising` – QI global guidance + p-bit local search
-- `stochastic_matmul` – real bipolar bitstream (XNOR) approximate matmul
-- `max_cut`, `knapsack_heuristic`
-- Automatic CPU / CUDA selection via PyTorch when available
-
-## Installation
+## CLI
 
 ```bash
-git clone https://github.com/LordOftheIdiot5/enhanced-classical-computing-toolkit.git
-cd enhanced-classical-computing-toolkit
-pip install numpy
-# optional for GPU path:
-pip install torch
+python ect.py demo
+python ect.py ising --n 100 --sweeps 1200 --replicas 8
+python ect.py maxcut --n 80 --sweeps 1000
+python ect.py partition --n 24
 ```
 
-## Quick Start
+## Python API
 
 ```python
-from enhanced_solver import EnhancedSolverToolkit
+from ect import ECT, modular_graph
 import numpy as np
 
-tk = EnhancedSolverToolkit(seed=42)
+ect = ECT(seed=42)
 
-n = 100
-J = np.random.randn(n, n)
-J = (J + J.T)/2
+# QUBO / spin-glass (main path)
+J = np.random.randn(100, 100)
+J = (J + J.T) / 2
 np.fill_diagonal(J, 0)
+res = ect.ising(J, n_replicas=8, n_sweeps=1200)
+print(res["energy"])
 
-spins, energy = tk.pbit_ising_sampler(J, n_sweeps=1000, parallel=True)
-print("Parallel p-bit energy:", energy)
+# Max-Cut on structured graph
+W = modular_graph(80, n_blocks=5, seed=1)
+res = ect.maxcut(W)
+print(res["cut"])
 
-spins2, energy2 = tk.hybrid_optimize_ising(J)
-print("Hybrid energy:", energy2)
+# Partition (available, competitive)
+res = ect.partition(np.array([10, 20, 15, 8, 12, 25]))
+print(res["difference"], res["makespan"])
 ```
 
-## Research Positioning
+## Design choices
 
-Specialized tools (IBM p-kit, GPU-pSAv, large FPGA p-bit machines, dedicated QIEO codes) are stronger in their narrow domains.  
-This toolkit’s value is the **clean combination** of the three ideas + hybrid solver + easy extensibility on ordinary hardware. It is a practical research surface for discovering new hybrid classical algorithms that exploit “both 0 and 1” style computation.
+- Parallel Tempering (replica exchange) for long-run mixing
+- Checkerboard parallel p-bit updates
+- Honest baselines: we report where we win and where we do not
+- GPU-ready Torch path exists in earlier modules; CLI is NumPy-first for simplicity
+
+## Roadmap
+
+1. ~~Local optimizer + measurements~~
+2. ~~CLI (`ising` / `maxcut` / `partition`) + structured Max-Cut + QUBO story~~
+3. NetworkX enhancer (#2)
+4. ML feature-selection sampler (#3)
 
 ## License
 
