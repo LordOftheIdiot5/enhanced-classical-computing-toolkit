@@ -220,5 +220,122 @@
     "devices": [
       "cpu"
     ]
+  },
+  {
+    "id": "ECT-022",
+    "title": "Persistent incremental aggregation",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "persistent"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-023",
+    "title": "SQLite materialized versus full query",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "sqlite"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-024",
+    "title": "Database mixed mutations",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "mixed"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-025",
+    "title": "Database rollback and reopen",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "recovery"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-026",
+    "title": "100k sparse optimization",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "large"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-027",
+    "title": "Million-node sparse optimization",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "million"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-028",
+    "title": "Optimized local-field baseline",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "baseline"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-029",
+    "title": "Adaptive method calibration",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "adaptive"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-030",
+    "title": "Multi-seed sparse reproducibility",
+    "module": "benchmarks.persistence_suite",
+    "args": [
+      "--case",
+      "repeat"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
   }
 ]
