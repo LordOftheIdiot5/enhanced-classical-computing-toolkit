@@ -337,5 +337,135 @@
       "cpu"
     ],
     "version": 1
+  },
+  {
+    "id": "ECT-031",
+    "title": "Database write overhead",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "write"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-032",
+    "title": "Read write crossover",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "crossover"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-033",
+    "title": "Million record SQLite",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "million"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-034",
+    "title": "Indexed SQL comparison",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "indexed"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-035",
+    "title": "Concurrent database readers",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "concurrent"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-036",
+    "title": "Synthetic financial grouping",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "finance"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-037",
+    "title": "Synthetic energy grouping",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "energy"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-038",
+    "title": "Adaptive selection overhead",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "adaptive"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-039",
+    "title": "Bounded convergence benchmark",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "convergence"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
+  },
+  {
+    "id": "ECT-040",
+    "title": "Multi-seed final validation",
+    "module": "benchmarks.final_validation",
+    "args": [
+      "--case",
+      "repeat"
+    ],
+    "devices": [
+      "cpu"
+    ],
+    "version": 1
   }
 ]
