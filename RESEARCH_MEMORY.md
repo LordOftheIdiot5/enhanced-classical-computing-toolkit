@@ -1,21 +1,6 @@
 # ECT Research Memory (durable)
 
-Retrievable project notes — keep this file updated so results and design lessons are not lost when sandboxes reset.
-
----
-
-## Public Lab (visibility track) — 2026-12-19
-
-**Path:** `lab/`
-
-- `lab/client_run.py` — run fixed spin-glass instance, append to `lab/runs.json`
-- `lab/leaderboard.html` — static leaderboard (GitHub Pages / local server)
-- `lab/schema.json` — run record schema
-- Optional `--post-url` for future nordl HTTPS API (same JSON)
-
-**Claim for visitors:** Open classical p-bit/PT workbench; run on your machine; publish numbers to a public board.
-
-**Not claimed:** GPU as a network transport to cloud servers.
+Results and design lessons that should survive sandbox resets.
 
 ---
 
@@ -41,41 +26,25 @@ Retrievable project notes — keep this file updated so results and design lesso
 
 ### Fair single-run (n=500)
 
-- CPU PT: E=−5849.3, t=7.186 s  
+- CPU PT: E=−5849.3, t=7.186 s
 - GPU batch PT: E=−5878.9, t=1.069 s → **6.7×**
 
 Full tables: `benchmarks/COLAB_T4_RESULTS.md`
 
 ---
 
-## 1. Batched GPU Replica Annealing ✅
+## Technical notes
 
-- Process all replicas as `(n_replicas, n)` on GPU.
-- Correct local fields: `fields = s @ J_t` then slice.
-- True PT needs temperature ladder **and** replica swaps.
-- Entry: `AdaptivePT.torch_batch_pt` in `ect/solver.py`.
-
----
-
-## 2. Stochastic Matmul ✅
-
-- Bipolar: P(bit=1)=(x+1)/2; product via match probability; error ~1/√L.
-- Chunk inner dimension; packbits for memory later.
+1. **Batched GPU replicas** — tensor `(R, n)`; correct fields `s @ J`; PT needs swaps.
+2. **Stochastic matmul** — bipolar streams; error ~1/√L; chunk memory.
+3. **CPU–GPU messaging** — keep data resident; not a cross-machine network.
 
 ---
 
-## 3. Memory / CPU–GPU messaging
+## Direction (honest)
 
-- Keep J resident on device when possible.
-- `ect/memory_manager.py` (`CPUGPUMessagePassing`) for explicit transfers.
-- Proximity air-gap channels are separate lab science, not the product network layer.
+- **Worth keeping:** solvers, GPU batch PT, sparse path, real T4 numbers, WRITEUP limits.
+- **Removed:** empty GitHub Actions “lab” / leaderboard theater (no discovery, no customers).
+- **Next value:** one falsifiable science question (e.g. equal-time hybrid PT) or one real domain use — not more CI scaffolding.
 
----
-
-## Project identity
-
-- **Goal:** more power from ordinary CPUs/GPUs on Ising/QUBO/Max-Cut-style tasks.
-- **Visibility:** Public Lab leaderboard + honest numbers.
-- **Repo:** https://github.com/LordOftheIdiot5/enhanced-classical-computing-toolkit
-
-*Last updated: 2026-12-19*
+*Updated: 2026-12-19 — lab visibility MVP removed.*
