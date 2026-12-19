@@ -54,5 +54,19 @@
     "seed": 42,
     "notes": "Fair single-run; ~6.7x vs CPU on same instance",
     "host": "colab-t4"
+  },
+  {
+    "ts": "2026-12-19T04:39:36Z",
+    "instance_id": "sg_128_seed42",
+    "method": "cpu_pt",
+    "device": "cpu",
+    "energy": -741.8273853316002,
+    "time_sec": 0.1063072681427002,
+    "n": 128,
+    "sweeps": 400,
+    "replicas": 6,
+    "seed": 42,
+    "notes": "github-actions runner=GitHub Actions 1000046180 sha=b9446e4bed5f9932544fc30f0bdc27da34d586c5",
+    "host": "runnervmee2he"
   }
 ]
