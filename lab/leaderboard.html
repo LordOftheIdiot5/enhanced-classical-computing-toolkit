@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ECT Public Lab — Leaderboard</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #e8e8e8; background: #0f1115; }
+    body { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+    p, li { color: #a8b0bd; line-height: 1.45; }
+    a { color: #7cb3ff; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid #2a2f3a; }
+    th { color: #9aa3b2; font-weight: 600; }
+    tr:hover td { background: #171b22; }
+    .tag { display: inline-block; padding: 0.1rem 0.4rem; border-radius: 4px; background: #1e3a2f; color: #8ddeb0; font-size: 0.75rem; }
+    .muted { font-size: 0.85rem; color: #6b7380; }
+    code { background: #1a1f28; padding: 0.1rem 0.35rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>ECT Public Lab</h1>
+  <p>Open classical p-bit / Parallel Tempering workbench results. Lower energy is better on spin-glass instances.</p>
+  <p class="muted">Data from <code>lab/runs.json</code> ·
+    <a href="https://github.com/LordOftheIdiot5/enhanced-classical-computing-toolkit">GitHub</a> ·
+    run locally: <code>python lab/client_run.py</code>
+  </p>
+
+  <p>
+    <label>Filter instance:
+      <select id="filter"></select>
+    </label>
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>When (UTC)</th>
+        <th>Instance</th>
+        <th>Method</th>
+        <th>Device</th>
+        <th>Energy</th>
+        <th>Time (s)</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <p class="muted" id="status">Loading runs.json…</p>
+
+  <script>
+    async function load() {
+      const status = document.getElementById('status');
+      const tbody = document.getElementById('tbody');
+      const filter = document.getElementById('filter');
+      let runs = [];
+      try {
+        const res = await fetch('runs.json?_=' + Date.now());
+        runs = await res.json();
+      } catch (e) {
+        status.textContent = 'Could not load runs.json (serve via http.server or GitHub Pages).';
+        return;
+      }
+      status.textContent = runs.length + ' run(s) loaded.';
+
+      const instances = [...new Set(runs.map(r => r.instance_id))].sort();
+      filter.innerHTML = '<option value="">(all)</option>' +
+        instances.map(i => `<option value="${i}">${i}</option>`).join('');
+
+      function render() {
+        const f = filter.value;
+        const rows = runs
+          .filter(r => !f || r.instance_id === f)
+          .slice()
+          .sort((a, b) => (a.energy - b.energy));
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.ts || ''}</td>
+            <td>${r.instance_id || ''}</td>
+            <td><span class="tag">${r.method || ''}</span></td>
+            <td>${r.device || ''}</td>
+            <td><strong>${Number(r.energy).toFixed(2)}</strong></td>
+            <td>${Number(r.time_sec).toFixed(3)}</td>
+            <td class="muted">${(r.notes || '').slice(0, 80)}</td>
+          </tr>`).join('');
+      }
+      filter.onchange = render;
+      render();
+    }
+    load();
+  </script>
+</body>
+</html>
