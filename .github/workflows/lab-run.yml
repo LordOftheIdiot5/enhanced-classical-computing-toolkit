@@ -1,0 +1,78 @@
+name: ECT Public Lab Run
+
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Problem size n"
+        required: true
+        default: "128"
+      sweeps:
+        description: "Sweeps"
+        required: true
+        default: "400"
+      replicas:
+        description: "Replicas"
+        required: true
+        default: "6"
+      method:
+        description: "cpu_pt only on free GitHub runners (no CUDA GPU)"
+        required: true
+        default: "cpu_pt"
+  schedule:
+    # Once a week Monday 06:00 UTC — optional heartbeat run
+    - cron: "0 6 * * 1"
+  push:
+    paths:
+      - "lab/client_run.py"
+      - "ect/solver.py"
+      - ".github/workflows/lab-run.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy
+          # torch CPU wheel (no CUDA on standard GitHub-hosted runners)
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Run lab client
+        env:
+          N: ${{ github.event.inputs.n || '128' }}
+          SWEEPS: ${{ github.event.inputs.sweeps || '400' }}
+          REPLICAS: ${{ github.event.inputs.replicas || '6' }}
+          METHOD: ${{ github.event.inputs.method || 'cpu_pt' }}
+        run: |
+          python lab/client_run.py \
+            --method "$METHOD" \
+            --n "$N" \
+            --sweeps "$SWEEPS" \
+            --replicas "$REPLICAS" \
+            --seed 42 \
+            --notes "github-actions runner=${{ runner.name }} sha=${{ github.sha }}"
+
+      - name: Commit updated runs.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add lab/runs.json
+          if git diff --staged --quiet; then
+            echo "No changes to runs.json"
+          else
+            git commit -m "lab: auto-run on GitHub Actions (${{ github.sha }})"
+            git push
+          fi

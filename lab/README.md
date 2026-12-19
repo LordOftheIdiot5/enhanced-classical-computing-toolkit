@@ -2,55 +2,39 @@
 
 Minimal public workbench: run a fixed Ising benchmark, record results, show a leaderboard.
 
-**Stack (honest):** local CPU/GPU does the solve; results are plain JSON. Optional later: POST the same JSON to a nordl server over HTTPS/GraphQL. No “GPU network layer.”
+**Stack (honest):** CPU/GPU does the solve; results are plain JSON. Optional POST to a nordl API later. No “GPU network layer.”
 
-## Quick start
+## Launch from GitHub (no PC required)
 
-```bash
-cd enhanced-classical-computing-toolkit
-pip install numpy torch
+Standard GitHub-hosted runners are **CPU-only** (no CUDA GPU).
 
-# CPU run (works everywhere)
-python lab/client_run.py --method cpu_pt --n 128 --sweeps 400 --replicas 6
-
-# GPU run (CUDA machine / Colab)
-python lab/client_run.py --method gpu_batch_pt --n 128 --sweeps 400 --replicas 6 --device cuda
-
-# Open leaderboard (local)
-# open lab/leaderboard.html in a browser, or serve the repo root:
-python -m http.server 8000
-# then visit http://localhost:8000/lab/leaderboard.html
-```
-
-Each run **appends** one object to `lab/runs.json`.
-
-## Fixed benchmark instances
-
-So people compare apples to apples:
-
-| instance_id | n | description |
-|-------------|---|-------------|
-| `sg_128_seed42` | 128 | dense spin-glass, seed 42 |
-| `sg_256_seed42` | 256 | dense spin-glass, seed 42 |
-| `sg_512_seed42` | 512 | dense spin-glass, seed 42 |
-
-Default client uses `sg_128_seed42` for a fast demo.
-
-## Run record schema
-
-See `lab/schema.json`. Every run includes: timestamp, instance_id, method, device, energy, time_sec, sweeps, replicas, seed, ect_version note.
-
-## GitHub Pages (make it visible)
-
-1. Repo **Settings → Pages** → deploy from branch `main`, folder `/ (root)` or `/docs`.
-2. If using root: leaderboard at  
+1. Open the repo on GitHub  
+2. **Actions** → **ECT Public Lab Run** → **Run workflow**  
+3. Leave defaults (n=128) or set n / sweeps / replicas  
+4. Wait for the green check  
+5. Workflow commits an updated `lab/runs.json`  
+6. Leaderboard (after Pages is on):  
    `https://LordOftheIdiot5.github.io/enhanced-classical-computing-toolkit/lab/leaderboard.html`
-3. Commit updated `lab/runs.json` when you want public numbers refreshed.
 
-## Optional cloud POST (later)
+Also runs weekly on a schedule and when lab/solver files change.
+
+**GPU numbers** still need Colab or your own CUDA machine (`gpu_batch_pt`). GitHub free runners cannot replace that.
+
+## Local (optional)
 
 ```bash
-python lab/client_run.py --method cpu_pt --n 128 --post-url https://your-nordl-api.example/runs
+pip install numpy torch
+python lab/client_run.py --method cpu_pt --n 128 --sweeps 400 --replicas 6
+python -m http.server 8000
+# http://localhost:8000/lab/leaderboard.html
 ```
 
-Sends the same JSON body as one run record. Server not included in this MVP.
+## GitHub Pages
+
+**Settings → Pages** → Deploy from branch `main` → `/ (root)`.  
+Board URL:  
+`https://LordOftheIdiot5.github.io/enhanced-classical-computing-toolkit/lab/leaderboard.html`
+
+## Schema
+
+See `schema.json`. Historical T4 GPU summaries are already in `runs.json`.
